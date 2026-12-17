@@ -2,12 +2,12 @@
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md)
 
-[![CI](https://github.com/yldm-tech/pr-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/yldm-tech/pr-desk/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/yldm-tech/pr-desk)](https://github.com/yldm-tech/pr-desk/releases)
+[![CI](https://github.com/yldm-ai/pr-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/yldm-ai/pr-desk/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/yldm-ai/pr-desk)](https://github.com/yldm-ai/pr-desk/releases)
 [![Go](https://img.shields.io/badge/Go-1.26.11-00ADD8?logo=go&logoColor=white)](../apps/api/go.mod)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](../apps/web/package.json)
 [![Bun](https://img.shields.io/badge/Bun-1.3.4-000000?logo=bun&logoColor=white)](../package.json)
-[![Stars](https://img.shields.io/github/stars/yldm-tech/pr-desk?style=flat)](https://github.com/yldm-tech/pr-desk/stargazers)
+[![Stars](https://img.shields.io/github/stars/yldm-ai/pr-desk?style=flat)](https://github.com/yldm-ai/pr-desk/stargazers)
 [![X](https://img.shields.io/badge/X-%40suzukaze__haduki-000000?logo=x&logoColor=white)](https://x.com/suzukaze_haduki)
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/houko)
 
@@ -70,15 +70,15 @@ PR と main では、GitHub ホストランナー上で Web チェック、独�
 
 ローカルチェックと PR の手順は [CONTRIBUTING.md](../CONTRIBUTING.md) にあります。脆弱性は [SECURITY.md](../SECURITY.md) に記載された非公開の窓口へ報告してください。
 
-[![Contributors](https://contrib.rocks/image?repo=yldm-tech/pr-desk)](https://github.com/yldm-tech/pr-desk/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=yldm-ai/pr-desk)](https://github.com/yldm-ai/pr-desk/graphs/contributors)
 
-[すべての貢献者](https://github.com/yldm-tech/pr-desk/graphs/contributors)。アバターは contrib.rocks が提供し、公開アクセス可能なリポジトリが必要です。
+[すべての貢献者](https://github.com/yldm-ai/pr-desk/graphs/contributors)。アバターは contrib.rocks が提供し、公開アクセス可能なリポジトリが必要です。
 
 ## Star の履歴
 
-[![Star History Chart](https://api.star-history.com/svg?repos=yldm-tech/pr-desk&type=Date)](https://star-history.com/#yldm-tech/pr-desk&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=yldm-ai/pr-desk&type=Date)](https://star-history.com/#yldm-ai/pr-desk&Date)
 
-グラフと公開リポジトリのバッジは、リポジトリの公開後に利用できます。[GitHub で Stargazers を見る](https://github.com/yldm-tech/pr-desk/stargazers)。
+グラフと公開リポジトリのバッジは、リポジトリの公開後に利用できます。[GitHub で Stargazers を見る](https://github.com/yldm-ai/pr-desk/stargazers)。
 
 ## ライセンス
 
