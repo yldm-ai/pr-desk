@@ -116,7 +116,7 @@ The progress record is stored on the account and outlives the process that wrote
 ### Installing
 
 ```
-curl -fsSL https://raw.githubusercontent.com/yldm-tech/pr-desk/main/scripts/install-cli.sh | sh
+curl -fsSL https://raw.githubusercontent.com/yldm-ai/pr-desk/main/scripts/install-cli.sh | sh
 ```
 
 The script resolves the latest release, downloads the binary for the detected platform, verifies it against the release's `SHA256SUMS` and refuses to install on a mismatch, then places it in `~/.local/bin`. Nothing needs root. `PRDESK_VERSION` pins a release, `PRDESK_INSTALL_DIR` changes the destination and `PRDESK_REPO` points at a fork. On a network that only reaches a mirror, `PRDESK_RELEASE_API` redirects the release lookup and `PRDESK_RELEASE_BASE` the asset download; they are separate because a GitHub Enterprise host serves its API from `<host>/api/v3` while downloads stay under `<host>/<repo>/releases/download`. `prdesk update` reads the same two variables, so an installer and an update agree about where releases come from. Releases carry `prdesk-{darwin,linux}-{arm64,amd64}`; anything else has to be built from source.

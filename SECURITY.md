@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Do not include tokens, private PR contents, cookies or database dumps in public issues. If private vulnerability reporting is enabled, use [GitHub's private report form](https://github.com/yldm-tech/pr-desk/security/advisories/new). If it is unavailable, ask a maintainer through an existing private contact for a secure reporting channel before sending details. Enabling and testing that channel is a prerequisite for public release.
+Do not include tokens, private PR contents, cookies or database dumps in public issues. If private vulnerability reporting is enabled, use [GitHub's private report form](https://github.com/yldm-ai/pr-desk/security/advisories/new). If it is unavailable, ask a maintainer through an existing private contact for a secure reporting channel before sending details. Enabling and testing that channel is a prerequisite for public release.
 
 Include affected versions, a minimal reproduction using synthetic data, expected behavior and potential impact. No response-time guarantee or dedicated security support is currently offered.
 
