@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Isolated database per run/attempt, following yldm-tech/glean's runner setup.
+# Isolated database per run/attempt, following yldm-ai/glean's runner setup.
 set -euo pipefail
 : "${CONTAINER:?set a unique CONTAINER name}"
 case "${1:-}" in

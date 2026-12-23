@@ -1,13 +1,13 @@
 #!/bin/sh
 # Install the prdesk command line client from a published GitHub release.
 #
-#   curl -fsSL https://raw.githubusercontent.com/yldm-tech/pr-desk/main/scripts/install-cli.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/yldm-ai/pr-desk/main/scripts/install-cli.sh | sh
 #
 # Environment:
 #   PRDESK_VERSION      release tag to install, with or without the leading v
 #                       (default: the latest release)
 #   PRDESK_INSTALL_DIR  where to put the binary (default: ~/.local/bin)
-#   PRDESK_REPO         owner/name to install from (default: yldm-tech/pr-desk)
+#   PRDESK_REPO         owner/name to install from (default: yldm-ai/pr-desk)
 #   PRDESK_RELEASE_API  where releases are looked up (default: https://api.github.com)
 #   PRDESK_RELEASE_BASE where release assets are downloaded from (default: https://github.com)
 #
