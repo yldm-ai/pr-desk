@@ -2,12 +2,12 @@
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español**
 
-[![CI](https://github.com/yldm-tech/pr-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/yldm-tech/pr-desk/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/yldm-tech/pr-desk)](https://github.com/yldm-tech/pr-desk/releases)
+[![CI](https://github.com/yldm-ai/pr-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/yldm-ai/pr-desk/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/yldm-ai/pr-desk)](https://github.com/yldm-ai/pr-desk/releases)
 [![Go](https://img.shields.io/badge/Go-1.26.11-00ADD8?logo=go&logoColor=white)](../apps/api/go.mod)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](../apps/web/package.json)
 [![Bun](https://img.shields.io/badge/Bun-1.3.4-000000?logo=bun&logoColor=white)](../package.json)
-[![Stars](https://img.shields.io/github/stars/yldm-tech/pr-desk?style=flat)](https://github.com/yldm-tech/pr-desk/stargazers)
+[![Stars](https://img.shields.io/github/stars/yldm-ai/pr-desk?style=flat)](https://github.com/yldm-ai/pr-desk/stargazers)
 [![X](https://img.shields.io/badge/X-%40suzukaze__haduki-000000?logo=x&logoColor=white)](https://x.com/suzukaze_haduki)
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/houko)
 
@@ -70,15 +70,15 @@ Consulta [CI/CD](../docs/ci-cd.md) para los desencadenantes, etiquetas y desplie
 
 Consulta [CONTRIBUTING.md](../CONTRIBUTING.md) para las comprobaciones locales y las instrucciones de PR. Informa de vulnerabilidades a través del canal privado descrito en [SECURITY.md](../SECURITY.md).
 
-[![Contributors](https://contrib.rocks/image?repo=yldm-tech/pr-desk)](https://github.com/yldm-tech/pr-desk/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=yldm-ai/pr-desk)](https://github.com/yldm-ai/pr-desk/graphs/contributors)
 
-[Ver todos los colaboradores](https://github.com/yldm-tech/pr-desk/graphs/contributors). Los avatares los proporciona contrib.rocks y requieren un repositorio accesible públicamente.
+[Ver todos los colaboradores](https://github.com/yldm-ai/pr-desk/graphs/contributors). Los avatares los proporciona contrib.rocks y requieren un repositorio accesible públicamente.
 
 ## Historial de estrellas
 
-[![Star History Chart](https://api.star-history.com/svg?repos=yldm-tech/pr-desk&type=Date)](https://star-history.com/#yldm-tech/pr-desk&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=yldm-ai/pr-desk&type=Date)](https://star-history.com/#yldm-ai/pr-desk&Date)
 
-El gráfico y las insignias públicas estarán disponibles cuando el repositorio sea público. [Ver Stargazers en GitHub](https://github.com/yldm-tech/pr-desk/stargazers).
+El gráfico y las insignias públicas estarán disponibles cuando el repositorio sea público. [Ver Stargazers en GitHub](https://github.com/yldm-ai/pr-desk/stargazers).
 
 ## Licencia
 

@@ -23,7 +23,7 @@ func releaseRepo() string {
 	if repo := os.Getenv("PRDESK_REPO"); repo != "" {
 		return repo
 	}
-	return "yldm-tech/pr-desk"
+	return "yldm-ai/pr-desk"
 }
 
 func assetName() string { return fmt.Sprintf("prdesk-%s-%s", runtime.GOOS, runtime.GOARCH) }

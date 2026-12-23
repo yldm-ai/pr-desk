@@ -2,12 +2,12 @@
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md)
 
-[![CI](https://github.com/yldm-tech/pr-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/yldm-tech/pr-desk/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/yldm-tech/pr-desk)](https://github.com/yldm-tech/pr-desk/releases)
+[![CI](https://github.com/yldm-ai/pr-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/yldm-ai/pr-desk/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/yldm-ai/pr-desk)](https://github.com/yldm-ai/pr-desk/releases)
 [![Go](https://img.shields.io/badge/Go-1.26.11-00ADD8?logo=go&logoColor=white)](../apps/api/go.mod)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](../apps/web/package.json)
 [![Bun](https://img.shields.io/badge/Bun-1.3.4-000000?logo=bun&logoColor=white)](../package.json)
-[![Stars](https://img.shields.io/github/stars/yldm-tech/pr-desk?style=flat)](https://github.com/yldm-tech/pr-desk/stargazers)
+[![Stars](https://img.shields.io/github/stars/yldm-ai/pr-desk?style=flat)](https://github.com/yldm-ai/pr-desk/stargazers)
 [![X](https://img.shields.io/badge/X-%40suzukaze__haduki-000000?logo=x&logoColor=white)](https://x.com/suzukaze_haduki)
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/houko)
 
@@ -70,15 +70,15 @@ PR과 main은 GitHub 호스팅 러너에서 Web 검사, 독립된 PostgreSQL을 
 
 로컬 검사와 PR 제출 안내는 [CONTRIBUTING.md](../CONTRIBUTING.md)를 참고하세요. 취약점은 [SECURITY.md](../SECURITY.md)에 설명된 비공개 채널로 신고해 주세요.
 
-[![Contributors](https://contrib.rocks/image?repo=yldm-tech/pr-desk)](https://github.com/yldm-tech/pr-desk/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=yldm-ai/pr-desk)](https://github.com/yldm-ai/pr-desk/graphs/contributors)
 
-[전체 기여자 보기](https://github.com/yldm-tech/pr-desk/graphs/contributors). 아바타는 contrib.rocks에서 제공하며 저장소가 공개적으로 접근 가능해야 합니다.
+[전체 기여자 보기](https://github.com/yldm-ai/pr-desk/graphs/contributors). 아바타는 contrib.rocks에서 제공하며 저장소가 공개적으로 접근 가능해야 합니다.
 
 ## Star 기록
 
-[![Star History Chart](https://api.star-history.com/svg?repos=yldm-tech/pr-desk&type=Date)](https://star-history.com/#yldm-tech/pr-desk&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=yldm-ai/pr-desk&type=Date)](https://star-history.com/#yldm-ai/pr-desk&Date)
 
-차트와 공개 저장소 배지는 저장소 공개 후 사용할 수 있습니다. [GitHub에서 Stargazers 보기](https://github.com/yldm-tech/pr-desk/stargazers).
+차트와 공개 저장소 배지는 저장소 공개 후 사용할 수 있습니다. [GitHub에서 Stargazers 보기](https://github.com/yldm-ai/pr-desk/stargazers).
 
 ## 라이선스
 
