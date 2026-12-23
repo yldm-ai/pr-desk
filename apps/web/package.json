@@ -23,7 +23,7 @@
     "motion": "13.3.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-i18next": "17.0.14",
+    "react-i18next": "18.0.4",
     "react-loading-skeleton": "^3.5.0",
     "react-router-dom": "^7.18.8",
     "zod": "4.6.7"
