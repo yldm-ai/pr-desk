@@ -4,7 +4,7 @@ go 1.26.12
 
 require (
 	github.com/cenkalti/backoff/v5 v5.0.3
-	github.com/gin-contrib/cors v1.7.9
+	github.com/gin-contrib/cors v1.7.12
 	github.com/gin-gonic/gin v1.12.0
 	github.com/google/go-github/v68 v68.0.0
 	github.com/modelcontextprotocol/go-sdk v1.9.1
@@ -58,7 +58,6 @@ require (
 	github.com/quic-go/quic-go v0.60.0 // indirect
 	github.com/segmentio/asm v1.1.3 // indirect
 	github.com/segmentio/encoding v0.5.4 // indirect
-	github.com/stretchr/testify v1.12.1 // indirect
 	github.com/swaggo/swag v1.8.12 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
 	github.com/ugorji/go/codec v1.3.1 // indirect
