@@ -13,7 +13,7 @@ The workflows use GitHub-hosted Ubuntu runners, PR cancellation, independent mai
 
 A successful main push or manual CI run starts Release. Failed, cancelled, PR and foreign-repository runs cannot publish. Release checks out the exact tested SHA and runs serially.
 
-Image: `ghcr.io/yldm-tech/pr-desk`.
+Image: `ghcr.io/yldm-ai/pr-desk`.
 
 It receives `0.1.<CI run number>` and `sha-<full tested SHA>` tags. Retries reuse the version. The git tag is reserved against the tested SHA before publishing; a mismatching tag fails the release. A GitHub Release is published after the image pushes succeed. Rerunning a failed Release completes the same version.
 
@@ -33,7 +33,7 @@ The production frontend uses same-origin `/api` requests, so the image works at 
 
 Nothing in this repository deploys. The images it publishes are nonetheless picked up automatically, so merging to main ships to production without anyone acting.
 
-`argocd-image-updater` watches `ghcr.io/yldm-tech/pr-desk` and commits the new version to `yldm-tech/yldm-platform` under `infra/k8s/applications/app/pr-desk`. Argo CD serves that path as the `app-pr-desk` application with automated sync, self-heal and prune, so the commit rolls the `app/app-pr-desk` deployment without anyone acting. Observed end to end, a release published at 17:29:47Z reached a running pod at 17:30:51Z — about one minute.
+`argocd-image-updater` watches `ghcr.io/yldm-ai/pr-desk` and commits the new version to `yldm-ai/yldm-platform` under `infra/k8s/applications/app/pr-desk`. Argo CD serves that path as the `app-pr-desk` application with automated sync, self-heal and prune, so the commit rolls the `app/app-pr-desk` deployment without anyone acting. Observed end to end, a release published at 17:29:47Z reached a running pod at 17:30:51Z — about one minute.
 
 The deployment carries `reloader.stakater.com/auto`, so a configuration change restarts it as well.
 
