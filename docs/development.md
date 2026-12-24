@@ -19,6 +19,12 @@ If those ports are occupied, set `PORT=8081`, `WEB_ORIGIN=http://localhost:5174`
 
 `make build` produces `dist/pr-desk`. It includes the web assets and requires no frontend directory at runtime. Export the database, encryption key and OAuth environment before running it. The build uses `-tags webembed`; building with that tag without generated assets fails. Plain `go run .` and `go test ./...` remain available for API development without a frontend build. Vite remains the development server for hot reload.
 
+## Error reporting
+
+Error reporting is off unless the operator sets `SENTRY_DSN`, the DSN of their own Sentry project, in the API's environment (Compose passes it through from `.env`). No DSN is built into the source, the Compose file or the published image, so a local or self-hosted installation never reports to the maintainers or to anyone else by default. `SENTRY_ENVIRONMENT` names the environment on the reports and defaults to `production`. A value that is not a DSN is logged at startup and leaves reporting off.
+
+With a DSN the API reports failed database queries, answers with status 500 and panics, in requests and in scheduled jobs (`apps/api/internal/errtrack`). The same fault is reported at most once every five minutes per process, so event counts are not occurrence counts. GitHub's failures (502), missing configuration (503), client disconnects and every 4xx are not reported. [Data handling](privacy.md) lists what a report holds.
+
 ## Installable application
 
 The built frontend is a PWA: `apps/web/public/manifest.webmanifest` makes it installable and `apps/web/public/sw.js` is a service worker that caches the document and the hashed assets so a previously visited instance opens offline. Both are served from the root of the bundle because a service worker only controls the directory it is served from; `registerWeb` also registers the `.webmanifest` media type, which Go's built-in table lacks and the container image carries no `/etc/mime.types` to supply.

@@ -24,6 +24,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"pr-dashboard/api/internal/errtrack"
 	"strconv"
 	"strings"
 	"sync"
@@ -108,6 +109,8 @@ type Server struct {
 	workerCtx context.Context
 	// Syncs detached from their request keep running after the worker context is cancelled, just long enough to write the interrupted checkpoint. Shutdown waits on this so that write is not lost.
 	workers sync.WaitGroup
+	// Where faults are reported when the operator set SENTRY_DSN; nil, the default, reports nothing.
+	reports *errtrack.Client
 }
 
 var appServer *Server
@@ -252,6 +255,19 @@ func registerSwagger(r *gin.Engine) {
 	})
 }
 
+// Reports faults to the Sentry project the operator chose, and to nobody by default. A value that is not a DSN is logged and leaves reporting off: a typo there must not keep the server down.
+func errorReports() *errtrack.Client {
+	environment := strings.TrimSpace(os.Getenv("SENTRY_ENVIRONMENT"))
+	if environment == "" {
+		environment = "production"
+	}
+	reports, err := errtrack.New(errtrack.Options{DSN: strings.TrimSpace(os.Getenv("SENTRY_DSN")), Environment: environment, Release: "pr-desk@" + appVersion})
+	if err != nil {
+		log.Printf("Error reporting is off: %v", err)
+	}
+	return reports
+}
+
 func main() {
 	if _, err := tokenCipher(); err != nil {
 		panic(err)
@@ -264,16 +280,20 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	reports := errorReports()
+	if err := reports.Queries(db); err != nil {
+		panic(err)
+	}
 	if err := migrateDatabase(db); err != nil {
 		panic(err)
 	}
 	workerCtx, stopWorkers := context.WithCancel(context.Background())
 	defer stopWorkers()
-	s := &Server{db: db, workerCtx: workerCtx}
+	s := &Server{db: db, workerCtx: workerCtx, reports: reports}
 	appServer = s
 	r := gin.New()
 	// Do not log OAuth query parameters, cookies, or private search terms.
-	r.Use(safeRequestLogger(), gin.CustomRecoveryWithWriter(io.Discard, recoverRequest))
+	r.Use(safeRequestLogger(), gin.CustomRecoveryWithWriter(io.Discard, recoverRequest), reports.Requests())
 	registerWeb(r, frontendFiles())
 	r.Use(func(c *gin.Context) {
 		c.SetSameSite(http.SameSiteLaxMode)
@@ -371,6 +391,7 @@ func main() {
 	case <-ctx.Done():
 	}
 	s.waitForSyncWorkers(ctx)
+	reports.Close(2 * time.Second)
 }
 
 // cron waits for its own jobs, but a login or a manual sync runs in a goroutine nobody holds, and after cancellation it still needs the round trips that store status "interrupted". Exiting before those land leaves the account stuck on "running", which suppresses its automatic sync for twenty minutes and disables the manual one. The same 10 second shutdown budget bounds the wait.
