@@ -4,6 +4,7 @@ go 1.26.12
 
 require (
 	github.com/cenkalti/backoff/v5 v5.0.3
+	github.com/getsentry/sentry-go v0.50.1
 	github.com/gin-contrib/cors v1.7.12
 	github.com/gin-gonic/gin v1.12.0
 	github.com/google/go-github/v68 v68.0.0

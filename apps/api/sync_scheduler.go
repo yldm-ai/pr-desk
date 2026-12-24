@@ -32,7 +32,7 @@ func (s *Server) startLoginSync(sessionID string) <-chan struct{} {
 
 // Persisted checkpoints survive restarts; advisory locks arbitrate instances.
 func (s *Server) startSyncScheduler(ctx context.Context, schedule string) (*cron.Cron, error) {
-	scheduler := cron.New(cron.WithChain(cron.Recover(cron.DefaultLogger), cron.SkipIfStillRunning(cron.DefaultLogger)))
+	scheduler := cron.New(cron.WithChain(cron.Recover(s.reports.Jobs(cron.DefaultLogger)), cron.SkipIfStillRunning(cron.DefaultLogger)))
 	_, err := scheduler.AddFunc(schedule, func() { s.syncDueSessions(ctx) })
 	if err != nil {
 		return nil, err
