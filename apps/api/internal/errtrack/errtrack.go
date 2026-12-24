@@ -264,7 +264,7 @@ func stack() (*sentry.Stacktrace, string) {
 	at := ""
 	kept := s.Frames[:0]
 	for _, f := range s.Frames {
-		if strings.HasSuffix(f.Module, "/internal/errtrack") && !strings.HasSuffix(f.Filename, "_test.go") {
+		if strings.HasSuffix(f.Module, "/internal/errtrack") && !strings.HasSuffix(f.AbsPath+f.Filename, "_test.go") {
 			continue
 		}
 		// The whole server is package main.
