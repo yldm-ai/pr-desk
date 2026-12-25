@@ -104,10 +104,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
           {t("skipContent")}
         </a>
         <aside className={cx(bar, !signedOut && column)}>
-          {/* Below `roomy` only the mark is shown: the wordmark would not fit beside the controls on a 320px phone. The aria-label keeps the link named once the text is gone, and the product name is not translated anywhere. */}
-          <a href={"#" + paths.inbox} aria-label="PR Desk" className={cx("inline-flex min-h-8 min-w-8 shrink-0 items-center gap-2 rounded-md px-1 text-body font-semibold text-fg no-underline pointer-coarse:min-h-11 pointer-coarse:min-w-11", !signedOut && "shell:self-start shell:px-2")}>
+          {/* Below `roomy` only the mark is shown: the wordmark would not fit beside the controls on a 320px phone. The wordmark stays in the page for screen readers there, so the link is always named by its own text, the version included where that shows. The product name is not translated anywhere. */}
+          <a href={"#" + paths.inbox} className={cx("inline-flex min-h-8 min-w-8 shrink-0 items-center gap-2 rounded-md px-1 text-body font-semibold text-fg no-underline pointer-coarse:min-h-11 pointer-coarse:min-w-11", !signedOut && "shell:self-start shell:px-2")}>
             <img className="size-5 shrink-0" src="/favicon.svg" alt="" />
-            <span className="hidden roomy:inline">PR Desk</span>
+            <span className="sr-only roomy:not-sr-only">PR Desk</span>
             {!signedOut && <span className="hidden text-caption font-normal text-fg-subtle tabular-nums shell:inline">{projectVersion}</span>}
           </a>
           {signedOut ? (
