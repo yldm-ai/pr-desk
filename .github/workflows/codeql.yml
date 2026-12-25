@@ -1,8 +1,7 @@
 name: CodeQL
 
 on:
-  schedule:
-    - cron: "30 2 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
