@@ -39,7 +39,7 @@ apps/
 doc/                    README 번역
 docs/                   개발, 운영 및 라이브러리 선정 문서
 scripts/                백업 및 CI 보조 스크립트
-.github/workflows/      CI 검사 및 조건부 이미지 릴리스
+.github/workflows/      CI 검사 및 이미지 릴리스
 ```
 
 Vite+(`vp`)로 개발, 빌드, 테스트, 포맷 및 lint 명령을 실행합니다. Bun은 루트에서 JavaScript 워크스페이스를 관리하며 Go 의존성은 `apps/api/go.mod`에 유지됩니다. Docker 빌드는 저장소 루트를 컨텍스트로 사용합니다.
@@ -62,7 +62,7 @@ make production         # 애플리케이션 컨테이너 하나와 PostgreSQL
 
 ## CI 및 릴리스
 
-PR과 main은 GitHub 호스팅 러너에서 Web 검사, 독립된 PostgreSQL을 사용하는 Go 경쟁 상태 및 통합 테스트, 프런트엔드가 포함된 애플리케이션 Docker 빌드를 실행합니다. main CI가 성공하면 GHCR 애플리케이션 이미지와 GitHub Release를 게시합니다.
+PR과 main은 GitHub 호스팅 러너에서 Web 검사, 독립된 PostgreSQL을 사용하는 Go 경쟁 상태 및 통합 테스트, 프런트엔드가 포함된 애플리케이션 Docker 빌드를 실행합니다. main에 푸시할 때마다 CI를 기다리지 않고 GHCR 애플리케이션 이미지와 GitHub Release를 게시합니다.
 
 트리거, 태그 및 이미지 기반 배포는 [CI/CD](../docs/ci-cd.md), 구현에 사용된 라이브러리는 [라이브러리 선정](../docs/library-audit.md)을 참고하세요.
 

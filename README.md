@@ -39,7 +39,7 @@ apps/
 doc/                    Translated README files
 docs/                   Development, operations and library decisions
 scripts/                Backup and CI runner helpers
-.github/workflows/      CI checks and gated image releases
+.github/workflows/      CI checks and image releases
 ```
 
 Vite+ (`vp`) provides development, build, test, format and lint commands. Bun manages the JavaScript workspace from the root; Go dependencies remain in `apps/api/go.mod`. The application Docker build uses the repository root as its context.
@@ -62,7 +62,7 @@ Configure GitHub App authorization and `.env` before connecting. See [developmen
 
 ## CI and releases
 
-PRs and main run web checks, Go race/integration tests with isolated PostgreSQL, and the embedded application Docker build on GitHub-hosted runners. Successful main CI publishes a GHCR application image and a GitHub Release.
+PRs and main run web checks, Go race/integration tests with isolated PostgreSQL, and the embedded application Docker build on GitHub-hosted runners. Every push to main publishes a GHCR application image and a GitHub Release without waiting for CI.
 
 See [CI/CD](docs/ci-cd.md) for triggers, tags and image-based deployment, and [library decisions](docs/library-audit.md) for the implementation inventory.
 

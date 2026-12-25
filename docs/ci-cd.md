@@ -1,6 +1,6 @@
 # CI/CD
 
-The workflows use GitHub-hosted Ubuntu runners, PR cancellation, independent main CI runs, and release gated by a successful `CI` workflow on main. Untrusted contribution code must not execute on internal infrastructure runners. The optional proxy helper emits nothing when no proxy is configured; Go/runtime images and CI PostgreSQL use the public `mirror.gcr.io` mirror, and frontend compilation uses the pinned official Vite+ image from GHCR.
+The workflows use GitHub-hosted Ubuntu runners, PR cancellation, independent main CI runs, and a release that starts on every push to main without waiting for the `CI` workflow. Untrusted contribution code must not execute on internal infrastructure runners. The optional proxy helper emits nothing when no proxy is configured; Go/runtime images and CI PostgreSQL use the public `mirror.gcr.io` mirror, and frontend compilation uses the pinned official Vite+ image from GHCR.
 
 ## Checks
 
@@ -11,13 +11,13 @@ The workflows use GitHub-hosted Ubuntu runners, PR cancellation, independent mai
 
 ## Release
 
-A successful main push or manual CI run starts Release. Failed, cancelled, PR and foreign-repository runs cannot publish. Release checks out the exact tested SHA and runs serially.
+Every push to main starts Release, and it can be started by hand on main. It does not wait for CI, so a commit whose checks fail is still published as long as the image builds, including the embedded asset tests in the Dockerfile. Pull requests and other branches cannot publish. Release checks out the exact pushed SHA and runs serially.
 
 Image: `ghcr.io/yldm-ai/pr-desk`.
 
-It receives `0.1.<CI run number>` and `sha-<full tested SHA>` tags. Retries reuse the version. The git tag is reserved against the tested SHA before publishing; a mismatching tag fails the release. A GitHub Release is published after the image pushes succeed. Rerunning a failed Release completes the same version.
+It receives `0.1.<Release run number + 1000>` and `sha-<full released SHA>` tags; versions up to `0.1.329` used the CI run number, and the offset keeps new versions above them. Retries reuse the version. The git tag is reserved against the released SHA before publishing; a mismatching tag fails the release. A GitHub Release is published after the image pushes succeed. Rerunning a failed Release completes the same version.
 
-`latest` is updated only when the tested SHA is still main's tip, so late older runs do not replace newer source with older source. Deployments should select an explicit image version. No version-bump commits are needed; gaps in the version sequence are expected because PR CI runs consume run numbers.
+`latest` is updated only when the released SHA is still main's tip, so late older runs do not replace newer source with older source. Deployments should select an explicit image version. No version-bump commits are needed; gaps in the version sequence are expected because a skipped or failed Release run also consumes a run number.
 
 The release also carries the `prdesk` command line client, statically linked and built with `-trimpath`, for darwin and linux on arm64 and amd64, alongside a `SHA256SUMS` covering them. The version is compiled in, so `prdesk version` identifies the release a binary came from. Assets upload with `--clobber` so rerunning a failed release republishes them rather than refusing on the ones that already landed. `scripts/install-cli.sh` consumes these.
 

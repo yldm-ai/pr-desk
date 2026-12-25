@@ -39,7 +39,7 @@ apps/
 doc/                    Traducciones del README
 docs/                   Desarrollo, operación y decisiones de bibliotecas
 scripts/                Utilidades de copias de seguridad y CI
-.github/workflows/      Comprobaciones de CI y publicación condicionada de imágenes
+.github/workflows/      Comprobaciones de CI y publicación de imágenes
 ```
 
 Vite+ (`vp`) proporciona los comandos de desarrollo, compilación, pruebas, formato y lint. Bun gestiona el espacio de trabajo JavaScript desde la raíz; las dependencias de Go permanecen en `apps/api/go.mod`. La compilación Docker usa la raíz del repositorio como contexto.
@@ -62,7 +62,7 @@ Configura la autorización de GitHub App y `.env` antes de conectar. Consulta [d
 
 ## CI y publicaciones
 
-Los PR y main ejecutan comprobaciones web, pruebas de condiciones de carrera e integración de Go con PostgreSQL aislado, y la compilación Docker de la aplicación con el frontend integrado en ejecutores alojados por GitHub. Cuando la CI de main termina correctamente, publica una imagen de aplicación en GHCR y una GitHub Release.
+Los PR y main ejecutan comprobaciones web, pruebas de condiciones de carrera e integración de Go con PostgreSQL aislado, y la compilación Docker de la aplicación con el frontend integrado en ejecutores alojados por GitHub. Cada push a main publica una imagen de aplicación en GHCR y una GitHub Release sin esperar a la CI.
 
 Consulta [CI/CD](../docs/ci-cd.md) para los desencadenantes, etiquetas y despliegue mediante imágenes, y las [decisiones de bibliotecas](../docs/library-audit.md) para el inventario de implementación.
 
