@@ -39,7 +39,7 @@ apps/
 doc/                    README の翻訳
 docs/                   開発、運用、ライブラリ選定の説明
 scripts/                バックアップと CI 補助スクリプト
-.github/workflows/      CI チェックと条件付きイメージリリース
+.github/workflows/      CI チェックとイメージリリース
 ```
 
 Vite+（`vp`）で開発、ビルド、テスト、整形、lint を実行します。Bun はルートから JavaScript ワークスペースを管理し、Go の依存関係は `apps/api/go.mod` で管理します。Docker ビルドのコンテキストはリポジトリのルートです。
@@ -62,7 +62,7 @@ make production         # アプリケーションコンテナ一つと PostgreS
 
 ## CI とリリース
 
-PR と main では、GitHub ホストランナー上で Web チェック、独立した PostgreSQL を使う Go の競合検出・統合テスト、フロントエンドを埋め込んだ Docker ビルドを実行します。main の CI が成功すると GHCR のアプリケーションイメージと GitHub Release を公開します。
+PR と main では、GitHub ホストランナー上で Web チェック、独立した PostgreSQL を使う Go の競合検出・統合テスト、フロントエンドを埋め込んだ Docker ビルドを実行します。main に push するたびに、CI を待たずに GHCR のアプリケーションイメージと GitHub Release を公開します。
 
 トリガー、タグ、イメージによるデプロイは [CI/CD](../docs/ci-cd.md)、使用ライブラリは[ライブラリ選定](../docs/library-audit.md)を参照してください。
 

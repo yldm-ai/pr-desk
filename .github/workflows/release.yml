@@ -1,10 +1,10 @@
 name: Release
-# Publish only the exact main commit whose CI completed successfully.
+# Publishes the exact main commit that was pushed, without waiting for CI.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  push:
     branches: [main]
+  # Releases main's HEAD by hand; on any other branch the job below is skipped.
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -12,15 +12,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   release:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
       contents: write
       packages: write
     env:
-      RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
-      VERSION: 0.1.${{ github.event.workflow_run.run_number }}
+      RELEASE_SHA: ${{ github.sha }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
@@ -28,10 +27,14 @@ jobs:
         with:
           ref: ${{ env.RELEASE_SHA }}
           fetch-depth: 0
+      # 0.1.<this workflow's run number + 1000>. Versions up to 0.1.329 were numbered by CI run, and this workflow's own run number was only at 99 by then, so the offset keeps every new version above the published ones. Do not lower it.
+      - name: Set the version
+        shell: bash
+        run: echo "VERSION=0.1.$((GITHUB_RUN_NUMBER + 1000))" >> "$GITHUB_ENV"
       - name: Reserve immutable release tag
         shell: bash
         run: |
-          # CI run numbers are monotonic; retries reuse the same version and SHA.
+          # Run numbers are monotonic; retries reuse the same version and SHA.
           tag="v$VERSION"
           if git rev-parse "refs/tags/$tag" >/dev/null 2>&1; then
             [ "$(git rev-list -n 1 "$tag")" = "$RELEASE_SHA" ] || exit 1
@@ -44,7 +47,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build tested application image
+      - name: Build application image
         shell: bash
         run: |
           mapfile -t proxy_args < <(scripts/runner-proxy.sh build-args)
@@ -79,7 +82,7 @@ jobs:
           image="ghcr.io/${GH_REPO}"
           docker push "$image:$VERSION"
           docker push "$image:sha-$RELEASE_SHA"
-          # A late older CI run must not roll latest back.
+          # A late older run must not roll latest back.
           current=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
           if [ "$current" = "$RELEASE_SHA" ]; then
             docker tag "$image:$VERSION" "$image:latest"

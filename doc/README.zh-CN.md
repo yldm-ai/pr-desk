@@ -39,7 +39,7 @@ apps/
 doc/                    多语言 README
 docs/                   开发、运维和依赖选型说明
 scripts/                备份和 CI 辅助脚本
-.github/workflows/      CI 检查和受检查约束的镜像发布
+.github/workflows/      CI 检查和镜像发布
 ```
 
 Vite+（`vp`）提供开发、构建、测试、格式化和检查命令。Bun 在根目录管理 JavaScript 工作区，Go 依赖保留在 `apps/api/go.mod`。应用的 Docker 构建使用仓库根目录作为上下文。
@@ -62,7 +62,7 @@ make production         # 一个应用容器和 PostgreSQL
 
 ## CI 与发布
 
-PR 和 main 分支使用 GitHub 托管的运行器执行 Web 检查、使用独立 PostgreSQL 的 Go 竞态与集成测试，以及内嵌前端的应用 Docker 构建。main 分支 CI 成功后会发布 GHCR 应用镜像和 GitHub Release。
+PR 和 main 分支使用 GitHub 托管的运行器执行 Web 检查、使用独立 PostgreSQL 的 Go 竞态与集成测试，以及内嵌前端的应用 Docker 构建。每次推送到 main 分支都会直接发布 GHCR 应用镜像和 GitHub Release，不等待 CI。
 
 触发条件、标签和镜像部署参见 [CI/CD](../docs/ci-cd.md)，依赖使用情况参见[依赖选型](../docs/library-audit.md)。
 
