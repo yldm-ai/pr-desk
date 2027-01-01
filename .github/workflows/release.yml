@@ -53,7 +53,7 @@ jobs:
           mapfile -t proxy_args < <(scripts/runner-proxy.sh build-args)
           image="ghcr.io/${GH_REPO}"
           docker build "${proxy_args[@]}" --build-arg APP_VERSION="$VERSION" -f apps/api/Dockerfile --label "org.opencontainers.image.source=https://github.com/$GH_REPO" --label "org.opencontainers.image.revision=$RELEASE_SHA" --label "org.opencontainers.image.version=$VERSION" -t "$image:$VERSION" -t "$image:sha-$RELEASE_SHA" .
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: apps/api/go.mod
           # Matching CI: no shared mutable cache. Four small binaries do not
